@@ -493,16 +493,28 @@
       "id": "automotive",
       "title": "Automotive 2.0",
       "status": "Independent research and conceptual development – ongoing",
-      "body": "Automotive 2.0 explores how automotive service businesses could align people, leadership, workflows, technology, customer experience and operational economics.",
+      "body": "Jussi Rahkama’s independent web publication in development outlines an operating model for technical service and workshops, with principles that can be adapted to different workshops.",
       "evidenceStatus": "independent-concept",
       "project": {
-        "title": "Automotive 2.0 – Rethinking Automotive Service Operations",
-        "subtitle": "Designing an integrated operating model for sustainable, reliable and customer-focused automotive service businesses.",
+        "title": "Automotive 2.0",
         "introduction": [
-          "Automotive 2.0 explores how automotive service operations could be redesigned by examining the relationships between people, processes, technology, leadership, customer experience and financial performance.",
-          "The initiative examines the whole operating system, including how decisions in one function affect work in another. It aims to develop practical operating principles that support employees, improve service reliability and create lasting customer and business value.",
-          "The work is at the research and concept stage. Proposed workflows and system requirements are candidates for evaluation."
+          "Automotive 2.0 is an independent web publication that Jussi Rahkama is developing to outline an operating model for technical service and workshop operations. Its principles can be adapted to different workshops.",
+          "The project explores how to plan work, make decisions and keep customers informed when the day’s schedule changes. The aim is to make workshop work more predictable and help teams keep their commitments to customers. The proposed practices are still being developed and evaluated."
         ],
+        "example": {
+          "title": "When a service job needs extra work",
+          "body": [
+            "In this fictional example, a mechanic finds a cracked coolant hose during a scheduled service. The mechanic records the finding, why the hose needs replacing and how much time the work is likely to add.",
+            "The service adviser contacts the customer straight away to explain the finding, the options and what they mean for collection. The adviser records a revised collection time as agreed once the customer confirms it.",
+            "Before fitting the extra work into the day’s schedule, the workshop supervisor checks that someone with the right skills, a suitable bay and the required parts are available. The workload forecast informs the decision, and the supervisor decides what to change while keeping the commitments made to other customers.",
+            "If the same issue recurs, the team reviews the finding and records the action it agrees to take or its reason for keeping the current practice."
+          ],
+          "links": [
+            {"slug": "competence-continuity"},
+            {"slug": "workshop-capacity"},
+            {"slug": "customer-information"}
+          ]
+        },
         "areas": [
           {
             "title": "People, Leadership & Organisational Culture",
