@@ -510,12 +510,16 @@ def home():
     positioning = " · ".join(map(escape, DATA["positioning"]))
     summary = paragraphs(DATA["summary"][:1])
     development = "".join(map(development_card, DATA["development"]))
+    workshop_alt = "Jussi Rahkama in front of an imagined workshop scene with a service adviser and a diagnostics team."
     parts = [
         f"""<section class="hero" id="home" aria-labelledby="hero-title"><div class="wrap hero-inner">
+<div class="hero-copy">
 <h1 id="hero-title">{escape(DATA["headline"])}</h1>
 <p class="support">{escape(DATA["supportingHeadline"])}</p>
 {current_position()}
 <div class="actions"><a class="button" href="#cases">{ui("Explore case studies")}</a><a class="button secondary" href="/cv/">{ui("View CV")}</a></div>
+</div>
+<img class="hero-photo" src="/hero-workshop.webp" width="1200" height="900" alt="{escape(ui(workshop_alt))}" fetchpriority="high">
 </div></section>""",
         section("achievements", f'<p class="lede">{escape(DATA["industryExperience"])}</p><div class="achievement-groups">{achievement_groups}</div>', "achievement-section"),
         section("profile", f'<div class="profile-copy"><p class="positioning">{positioning}</p>{summary}<p class="section-link"><a href="/profile/">{ui("Read the full professional profile")}</a></p></div>'),
@@ -585,7 +589,7 @@ def main():
     if output.exists():
         shutil.rmtree(output)
     output.mkdir()
-    for filename in ("site.css", "theme.js", "social.png", "icon.png"):
+    for filename in ("site.css", "theme.js", "social.png", "icon.png", "hero-workshop.webp"):
         shutil.copyfile(ROOT / "src" / filename, output / filename)
     pages = {}
     for language in ("en", "fi"):
