@@ -195,12 +195,14 @@
           "value": "+65%",
           "label": "Service labour sales",
           "homeLabel": "Service labour sales growth",
+          "homePeriod": "in the first year",
           "context": "Inchcape Motors Finland"
         },
         {
           "value": "+70%",
           "label": "Spare parts sales",
           "homeLabel": "Spare parts sales growth",
+          "homePeriod": "in the first year",
           "context": "Inchcape Motors Finland"
         },
         {
