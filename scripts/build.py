@@ -512,12 +512,10 @@ def home():
     development = "".join(map(development_card, DATA["development"]))
     parts = [
         f"""<section class="hero" id="home" aria-labelledby="hero-title"><div class="wrap hero-inner">
-<div class="hero-copy"><p class="eyebrow">{ui("Technical Operations Leadership")}</p>
 <h1 id="hero-title">{escape(DATA["headline"])}</h1>
 <p class="support">{escape(DATA["supportingHeadline"])}</p>
 {current_position()}
 <div class="actions"><a class="button" href="#cases">{ui("Explore case studies")}</a><a class="button secondary" href="/cv/">{ui("View CV")}</a></div>
-</div><div class="hero-art" aria-hidden="true"><div class="track track-a"></div><div class="track track-b"></div><div class="track track-c"></div><div class="track track-d"></div><span class="junction"></span></div>
 </div></section>""",
         section("achievements", f'<p class="lede">{escape(DATA["industryExperience"])}</p><div class="achievement-groups">{achievement_groups}</div>', "achievement-section"),
         section("profile", f'<div class="profile-copy"><p class="positioning">{positioning}</p>{summary}<p class="section-link"><a href="/profile/">{ui("Read the full professional profile")}</a></p></div>'),
