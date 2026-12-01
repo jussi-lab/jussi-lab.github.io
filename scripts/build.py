@@ -335,6 +335,14 @@ def concept_page(item):
 def automotive_page():
     project = AUTOMOTIVE_PROJECT
     method = project["method"]
+    lead, *introduction = project["introduction"]
+    example = project["example"]
+    concepts_by_slug = {item["slug"]: item for item in CONCEPTS}
+    example_concepts = [concepts_by_slug[link["slug"]] for link in example["links"]]
+    example_links = "".join(
+        f'<li><a href="{concept_path(item)}">{escape(item["title"])}</a></li>'
+        for item in example_concepts
+    )
     areas = "".join(
         f'<section class="case"><h3>{escape(area["title"])}</h3><p>{escape(area["body"])}</p>{bullet_list(area["topics"])}</section>'
         for area in project["areas"]
@@ -347,8 +355,13 @@ def automotive_page():
         connections.append(f'<li><a href="{case_path(case)}">{escape(employer)} · {escape(case["project"])}</a><p>{escape(link["connection"])}</p></li>')
     body = f"""
 <p class="eyebrow">{escape(AUTOMOTIVE["status"])}</p>
-<p class="lede">{escape(project["subtitle"])}</p>
-<div class="project-intro">{paragraphs(project["introduction"])}</div>
+<p class="lede">{escape(lead)}</p>
+<div class="project-intro">{paragraphs(introduction)}</div>
+<section id="workshop-example" aria-labelledby="workshop-example-title">
+<h2 id="workshop-example-title">{escape(example["title"])}</h2>
+{paragraphs(example["body"])}
+<ul class="project-links">{example_links}</ul>
+</section>
 <nav class="project-nav" aria-label="{ui("On this page")}"><ul>
 <li><a href="#development-areas">{ui("Development areas")}</a></li>
 <li><a href="#research-method">{ui("Research method")}</a></li>
