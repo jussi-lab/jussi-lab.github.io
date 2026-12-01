@@ -155,14 +155,15 @@ def main():
                 assert "<strong>27</strong>" not in measured and "<strong>27</strong>" in scope, route
                 assert label_for("Profitability maintained") in measured, route
                 first_year = label_for("in the first year")
-                inchcape_link = f'<a href="{route_for(case_path(inchcape), language)}">Inchcape Motors Finland</a>'
                 cards = achievements.replace(" %", "%").split('<div class="metric">')[1:]
                 for card in cards:
                     has_first_year = any(f"<strong>{value}</strong>" in card for value in ("+65%", "+70%"))
                     assert (first_year in card) == has_first_year, (route, card)
-                    assert (inchcape_link in card) == has_first_year, (route, card)
-                assert achievements.count(first_year) == achievements.count("Inchcape Motors Finland") == 2, route
-                assert all(job["employer"] not in achievements for job in DATA["career"] if job["id"] != "inchcape"), route
+                    if has_first_year:
+                        assert card.endswith(f"<p>{first_year}</p></div>"), (route, card)
+                        assert "<a " not in card, (route, card)
+                assert achievements.count(first_year) == 2, route
+                assert all(job["employer"] not in achievements for job in DATA["career"]), route
         cv_route = route_for("/cv/", language)
         cv_html = (output / cv_route.strip("/") / "index.html").read_text(encoding="utf-8")
         assert f'>{label_for("Print CV")}</button>' in cv_html
