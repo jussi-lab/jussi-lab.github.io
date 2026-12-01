@@ -69,7 +69,8 @@ button, summary { font: inherit; font-size: .875rem; cursor: pointer; border: 1p
 .menu nav { position: absolute; top: calc(100% + .5rem); right: 0; z-index: 2; display: grid; max-height: min(70vh, 32rem); overflow-y: auto; width: min(16rem, calc(100vw - 2rem)); padding: .5rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); box-shadow: 0 12px 35px #0003; }
 .menu nav a { padding: .43rem .6rem; }
 .hero { --focus: #a4cdff; background: #0d192a; color: #f2f7ff; }
-.hero-inner { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.hero-inner { display: grid; align-items: center; gap: clamp(1.5rem, 3vw, 2.5rem); padding-block: clamp(2.25rem, 7vw, 6rem); }
+.hero-photo { display: block; width: min(100%, 34rem); height: auto; border-radius: .45rem; }
 .eyebrow { font-size: .875rem; font-weight: 700; letter-spacing: .085em; text-transform: uppercase; color: var(--accent); }
 .hero h1 { font-size: clamp(2.125rem, 5vw, 4.25rem); font-weight: 500; line-height: 1.08; letter-spacing: -.04em; max-width: 22ch; overflow-wrap: anywhere; }
 .hero .support { color: #c2d3e8; font-size: clamp(1.05rem, 2.1vw, 1.4rem); margin-top: 1.35rem; max-width: 54ch; }
@@ -115,10 +116,19 @@ button, summary { font: inherit; font-size: .875rem; cursor: pointer; border: 1p
   .metric-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
   .timeline > li { grid-template-columns: minmax(13rem, 1fr) minmax(0, 2fr); }
 }
+@media (max-width: 22.5rem) {
+  .hero-inner { gap: .9rem; padding-block: 1.35rem; }
+  .hero h1 { font-size: 1.875rem; }
+  .hero .support { margin-top: .85rem; font-size: 1rem; line-height: 1.5; }
+  .hero .current-role, .hero .actions { margin-top: .85rem; }
+  .hero .actions { gap: .5rem; }
+  .hero .button { padding: .5rem .55rem; font-size: .9375rem; }
+}
 @media (min-width: 58rem) {
   .primary { display: flex; }
   .utilities { margin-inline-start: 0; }
-  .hero h1 { text-wrap: balance; }
+  .hero-inner { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.5rem, 3.8vw, 3.75rem); text-wrap: balance; }
   .case-grid, .development-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media print {
