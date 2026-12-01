@@ -150,19 +150,15 @@ def main():
                 assert escape(metric["value"]) in html.replace(" %", "%"), (route, metric)
                 assert escape(label_for(label)) in html, (route, metric)
             if base == "/":
-                achievements = html.split('id="achievements"', 1)[1].split("</section>", 1)[0]
-                measured, scope = achievements.split(label_for("Scope of responsibility"), 1)
-                assert "<strong>27</strong>" not in measured and "<strong>27</strong>" in scope, route
-                assert label_for("Profitability maintained") in measured, route
-                first_year = label_for("in the first year")
-                cards = achievements.replace(" %", "%").split('<div class="metric">')[1:]
-                for card in cards:
-                    has_first_year = any(f"<strong>{value}</strong>" in card for value in ("+65%", "+70%"))
-                    assert (first_year in card) == has_first_year, (route, card)
-                    if has_first_year:
-                        assert card.endswith(f"<p>{first_year}</p></div>"), (route, card)
-                        assert "<a " not in card, (route, card)
-                assert achievements.count(first_year) == 2, route
+                achievements = html.split('id="achievements"', 1)[1].split("</section>", 1)[0].replace(" %", "%")
+                first_year, other = achievements.split(label_for("Other measured results"), 1)
+                other, scope = other.split(label_for("Scope of responsibility"), 1)
+                assert f'<h3>{label_for("Measured results in the first year")}</h3>' in first_year, route
+                assert first_year.count('<div class="metric">') == 4, route
+                assert all(f"<strong>{value}</strong>" in first_year for value in ("+26", "+65%", "+70%", "+60%")), route
+                assert "<p>" not in first_year.split('<div class="metric-grid">', 1)[1], route
+                assert "<strong>27</strong>" in scope and "<strong>27</strong>" not in first_year + other, route
+                assert "<strong>2×</strong>" in other and label_for("Profitability maintained") in other, route
                 assert all(job["employer"] not in achievements for job in DATA["career"]), route
         cv_route = route_for("/cv/", language)
         cv_html = (output / cv_route.strip("/") / "index.html").read_text(encoding="utf-8")
