@@ -462,16 +462,18 @@ def competency_groups():
     return f'<div class="competency-groups">{groups}</div>'
 
 
-def metric_card(metric, heading="h3", homepage=False):
+def metric_card(metric, heading="h3", home_case_url=None):
     value = metric["value"]
     label = metric["label"]
     context = metric["context"]
-    if homepage:
+    if home_case_url:
         label = metric.get("homeLabel", label)
         context = metric.get("homeContext", "")
         if LANGUAGE == "fi" and value.endswith("%"):
             value = value[:-1] + " %"
     description = f"<p>{escape(context)}</p>" if context else ""
+    if home_case_url and (period := metric.get("homePeriod")):
+        description += f'<p>{escape(period)}</p><p><a href="{home_case_url}">{escape(metric["context"])}</a></p>'
     return f'<div class="metric"><strong>{escape(value)}</strong><{heading}>{escape(label)}</{heading}>{description}</div>'
 
 
@@ -511,11 +513,14 @@ def profile_page():
 
 def home():
     cases = CASES
-    metrics = [metric for item in cases for metric in case_metrics(item)]
+    metrics = [(metric, case_path(item)) for item in cases for metric in case_metrics(item)]
     achievement_groups = "".join(
         f'<div class="achievement-group"><h3>{ui(label)}</h3><div class="metric-grid">{cards}</div></div>'
         for kind, label in (("result", "Measured results"), ("scope", "Scope of responsibility"))
-        if (cards := "".join(metric_card(metric, heading="h4", homepage=True) for metric in metrics if metric.get("kind", "result") == kind))
+        if (cards := "".join(
+            metric_card(metric, heading="h4", home_case_url=url)
+            for metric, url in metrics if metric.get("kind", "result") == kind
+        ))
     )
     leadership = DATA["leadership"]
     model = DATA["operatingModel"]
