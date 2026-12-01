@@ -472,8 +472,6 @@ def metric_card(metric, heading="h3", homepage=False):
         if LANGUAGE == "fi" and value.endswith("%"):
             value = value[:-1] + " %"
     description = f"<p>{escape(context)}</p>" if context else ""
-    if homepage and (period := metric.get("homePeriod")):
-        description += f"<p>{escape(period)}</p>"
     return f'<div class="metric"><strong>{escape(value)}</strong><{heading}>{escape(label)}</{heading}>{description}</div>'
 
 
@@ -515,8 +513,12 @@ def home():
     cases = CASES
     metrics = [metric for item in cases for metric in case_metrics(item)]
     achievement_groups = "".join(
-        f'<div class="achievement-group"><h3>{ui(label)}</h3><div class="metric-grid">{cards}</div></div>'
-        for kind, label in (("result", "Measured results"), ("scope", "Scope of responsibility"))
+        f'<div class="achievement-group achievement-{kind}"><h3>{ui(label)}</h3><div class="metric-grid">{cards}</div></div>'
+        for kind, label in (
+            ("first-year-result", "Measured results in the first year"),
+            ("result", "Other measured results"),
+            ("scope", "Scope of responsibility"),
+        )
         if (cards := "".join(
             metric_card(metric, heading="h4", homepage=True)
             for metric in metrics if metric.get("kind", "result") == kind

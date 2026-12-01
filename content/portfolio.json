@@ -179,6 +179,7 @@
       "metric": {
         "value": "+26",
         "label": "Customer NPS points",
+        "kind": "first-year-result",
         "context": "Inchcape Motors Finland"
       },
       "evidenceStatus": "owner-supplied",
@@ -195,20 +196,21 @@
           "value": "+65%",
           "label": "Service labour sales",
           "homeLabel": "Service labour sales growth",
-          "homePeriod": "in the first year",
+          "kind": "first-year-result",
           "context": "Inchcape Motors Finland"
         },
         {
           "value": "+70%",
           "label": "Spare parts sales",
           "homeLabel": "Spare parts sales growth",
-          "homePeriod": "in the first year",
+          "kind": "first-year-result",
           "context": "Inchcape Motors Finland"
         },
         {
           "value": "+60%",
           "label": "Revenue per labour hour",
           "homeLabel": "Revenue per labour hour growth",
+          "kind": "first-year-result",
           "context": "Inchcape Motors Finland"
         }
       ]
